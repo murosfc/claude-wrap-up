@@ -1,0 +1,16 @@
+{
+  "name": "claude-wrap-up",
+  "owner": {
+    "name": "murosfc"
+  },
+  "metadata": {
+    "description": "Session notes for Claude Code: one Markdown summary per ticket, saved with /wrap-up and loaded with /un-wrap."
+  },
+  "plugins": [
+    {
+      "name": "wrap-up",
+      "source": "./",
+      "description": "Save a short summary of each Claude Code session to one Markdown file per ticket (/wrap-up), and load it back in a later session (/un-wrap)."
+    }
+  ]
+}

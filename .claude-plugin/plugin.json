@@ -1,0 +1,11 @@
+{
+  "name": "wrap-up",
+  "description": "Save a short summary of each Claude Code session to one Markdown file per ticket, and load it back in a later session.",
+  "version": "1.0.0",
+  "author": {
+    "name": "murosfc"
+  },
+  "repository": "https://github.com/murosfc/claude-wrap-up",
+  "license": "MIT",
+  "keywords": ["session", "notes", "summary", "tickets", "context"]
+}
