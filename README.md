@@ -67,8 +67,14 @@ Ticket IDs are kept as they are (`ABC-123.md`); other names become lowercase keb
 |---|---|
 | `/un-wrap <name>` | Loads `<name>.md`, e.g. `/un-wrap ABC-123`. Accepts partial names and searches the notes when there's no exact match. |
 | `/un-wrap` | Uses the ticket ID in the current branch name, or lists the latest notes for you to choose from. |
+| `/un-wrap <topic>` | Searches titles, then contents, e.g. `/un-wrap login timeout`. Loads the note when only one matches, otherwise asks which one. |
+| `/un-wrap -list` | Lists all saved notes: ticket, title, projects and date of the last session, newest first. `--list` and `list` also work. |
 
 Claude summarizes the note (status, next step, pitfalls), points out anything that no longer matches the repository (missing branch or files), and then waits for your instructions.
+
+You can also just ask, in any session: *"which contexts do we have?"*, *"is there a note about the login timeout?"*. The CLAUDE.md block tells Claude to answer from the notes folder.
+
+There is no index file to keep in sync: the list is built each time from the first line (`# ABC-123 — title`), the project sections and the session dates of each note, so it never gets out of date, even when files are moved, deleted or synced from another computer.
 
 > If another plugin or skill uses the same name, call them with the plugin prefix: `/wrap-up:wrap-up` and `/wrap-up:un-wrap`.
 
