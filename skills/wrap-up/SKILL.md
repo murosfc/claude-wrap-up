@@ -18,11 +18,12 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Find the notes folder
 
-The folder lives in the user's global memory file `~/.claude/CLAUDE.md`, inside the block between `<!-- wrap-up:start -->` and `<!-- wrap-up:end -->` (line `Notes folder: <path>`).
+The folder is the line `folder=<path>` of `~/.claude/wrap-up.conf`, shared by all projects. The plugin's setup hook creates that file (default folder `~/.claude/session-notes`) and copies the path into a block between `<!-- wrap-up:start -->` and `<!-- wrap-up:end -->` in a memory file at every session start: `~/.claude/CLAUDE.md` when the plugin is installed for the user, or the project's `CLAUDE.local.md` when it is installed for the project.
 
-- If the block exists, use its path.
-- If it doesn't (the plugin's setup hook normally adds it at session start; it can be missing after a manual install), use the default `~/.claude/session-notes/` (absolute home path, in the platform's native format), create the folder, and add the block at the end of `~/.claude/CLAUDE.md` (create the file if missing). Tell the user it was added and how to change the folder.
-- If the block exists but its text differs from the template, rewrite it from the template, keeping the path.
+After a manual install (no hook), the config file or the block may be missing:
+
+- no `~/.claude/wrap-up.conf`: create it with the default folder (absolute home path, in the platform's native format) and create the folder;
+- no block in `~/.claude/CLAUDE.md` nor in the project's `CLAUDE.local.md`: add it at the end of `~/.claude/CLAUDE.md` (create the file if missing). Tell the user it was added and how to change the folder.
 
 The block template is the file `claude-md-block.md` in this skill's base directory: copy it exactly, with every `<folder>` replaced by the absolute path of the notes folder.
 
@@ -108,5 +109,5 @@ For `/wrap-up -folder <new path>`:
 1. Resolve the current folder (step 1) and the new absolute path. If they are the same, say so and stop.
 2. Create the new folder. Move every file from the old folder to the new one. If a file with the same name already exists in the new folder, don't overwrite it: list the conflicts and ask the user what to do.
 3. Delete the old folder only if it is empty after the move.
-4. Update the path in the CLAUDE.md block.
+4. Write the new path to `~/.claude/wrap-up.conf` (`folder=<path>`), and update the path in the block of `~/.claude/CLAUDE.md` and of the current project's `CLAUDE.local.md`, wherever the block exists. The setup hook updates the block of other projects at their next session start.
 5. Report the new path and the number of files moved.

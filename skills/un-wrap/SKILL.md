@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Find the notes folder
 
-Read the path from the line `Notes folder: <path>` inside the `<!-- wrap-up:start -->` ... `<!-- wrap-up:end -->` block of `~/.claude/CLAUDE.md`. If there is no block, use `~/.claude/session-notes/`. If that folder doesn't exist or is empty, tell the user that no notes were saved yet (`/wrap-up` creates them) and stop.
+Read the path from the line `folder=<path>` of `~/.claude/wrap-up.conf`. If that file doesn't exist, use `~/.claude/session-notes/`. If that folder doesn't exist or is empty, tell the user that no notes were saved yet (`/wrap-up` creates them) and stop.
 
 ## 2. Find the note
 

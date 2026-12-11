@@ -16,7 +16,17 @@ In Claude Code:
 /plugin install wrap-up@claude-wrap-up
 ```
 
-Restart Claude Code after installing. On the first session, the plugin creates the default notes folder and adds its block to `~/.claude/CLAUDE.md` (see [How Claude knows about the notes](#how-claude-knows-about-the-notes)). To update later: `/plugin marketplace update claude-wrap-up`.
+Claude Code asks where to install the plugin. From the command line, pass `--scope`: `claude plugin install wrap-up@claude-wrap-up --scope project`.
+
+| Scope | Available in | Where the plugin writes its CLAUDE.md block |
+|---|---|---|
+| **User** | all your projects | `~/.claude/CLAUDE.md` |
+| **Project** | this repository, for everyone who uses it (the setting is committed in `.claude/settings.json`) | `CLAUDE.local.md` of the project |
+| **Local** | this repository, only for you | `CLAUDE.local.md` of the project |
+
+Restart Claude Code after installing. At the start of the first session, the plugin creates the default notes folder and adds its block to the file above (see [How Claude knows about the notes](#how-claude-knows-about-the-notes)). The project's `CLAUDE.local.md` is personal: the plugin adds it to the repository's `.git/info/exclude`, so it is never committed and the `.gitignore` is not changed.
+
+In every scope the notes go to the **same folder**, so a ticket that spans several repositories still has a single note. To update the plugin later: `/plugin marketplace update claude-wrap-up`.
 
 ### Manually
 
@@ -28,7 +38,7 @@ mkdir -p ~/.claude/skills
 cp -r claude-wrap-up/skills/wrap-up claude-wrap-up/skills/un-wrap ~/.claude/skills/
 ```
 
-Without the plugin's setup hook, the notes folder and the CLAUDE.md block are created on the first `/wrap-up`.
+Without the plugin's setup hook, the notes folder and the block in `~/.claude/CLAUDE.md` are created on the first `/wrap-up`.
 
 ## Usage
 
@@ -64,7 +74,7 @@ Claude summarizes the note (status, next step, pitfalls), points out anything th
 
 ## Notes folder
 
-The default folder is `~/.claude/session-notes/`.
+The default folder is `~/.claude/session-notes/`. Its path is stored in `~/.claude/wrap-up.conf` (`folder=<path>`), shared by all projects and scopes.
 
 To keep the notes in a synced or shared place (OneDrive, Google Drive, Dropbox, a shared network folder, a git repository), change it:
 
@@ -74,13 +84,13 @@ To keep the notes in a synced or shared place (OneDrive, Google Drive, Dropbox, 
 /wrap-up -folder ~/Dropbox/claude-notes
 ```
 
-All files are moved from the old folder to the new one. Files that already exist in the new folder are never overwritten: Claude lists the conflicts and asks what to do.
+All files are moved from the old folder to the new one, and the CLAUDE.md block is updated (in other projects installed with project scope, at their next session start). Files that already exist in the new folder are never overwritten: Claude lists the conflicts and asks what to do.
 
 > **Backups are your responsibility.** The notes are ordinary files on your computer and the plugin doesn't back them up. The default folder is lost if the disk fails or the computer is formatted or replaced. Point the notes folder at a cloud-synced folder (OneDrive, Google Drive, Dropbox) or include it in your own backups.
 
 ## How Claude knows about the notes
 
-On the first `/wrap-up`, the plugin adds this block to your global `~/.claude/CLAUDE.md`, which Claude Code loads in every session:
+At the start of each session, the plugin makes sure this block is in `~/.claude/CLAUDE.md` (user scope) or in the project's `CLAUDE.local.md` (project and local scope). Claude Code loads both files in every session:
 
 ```markdown
 <!-- wrap-up:start -->
@@ -90,7 +100,7 @@ Notes folder: /home/me/.claude/session-notes
 <!-- wrap-up:end -->
 ```
 
-It stores the notes folder and tells Claude to read `<ticket>.md` first when you ask about the history of a ticket ("what did we do on ABC-123?") or start working on a branch with a ticket ID. `/wrap-up -folder <path>` updates the path in this block. Don't edit the text between the markers: the plugin rewrites it when the template changes. To uninstall completely, delete the block.
+It tells Claude where the notes are and to read `<ticket>.md` first when you ask about the history of a ticket ("what did we do on ABC-123?") or start working on a branch with a ticket ID. The block is written only when it is missing or out of date (new folder, new plugin version). Don't edit the text between the markers: the plugin rewrites it. To uninstall completely, uninstall the plugin, then delete the block and `~/.claude/wrap-up.conf`.
 
 ## Note format
 
